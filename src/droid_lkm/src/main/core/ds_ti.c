@@ -302,6 +302,11 @@ void droid_lkm_layout_init(void)
 		pr_warn("[droid_lkm] layout: kernel owned fields are not verified, namespace features stay off\n");
 }
 
+void droid_lkm_layout_exit(void)
+{
+	ds_compat_layout_exit();
+}
+
 bool droid_lkm_layout_trusted(void)
 {
 	return droid_lkm_layout_trusted_flag;
@@ -326,6 +331,14 @@ void droid_lkm_layout_show(struct seq_file *m)
 		seq_printf(m, "sizeof(%-20s) %-10s %u/%u\n", t->name,
 			   ds_compat_state_name(t->state), t->live, t->build);
 	}
+}
+
+u32 droid_lkm_layout_build_off(enum droid_lkm_field_id id)
+{
+	if (id >= DROID_LKM_FIELD_COUNT)
+		return 0;
+
+	return droid_lkm_fields[id].build;
 }
 
 u32 droid_lkm_layout_off(enum droid_lkm_field_id id)

@@ -88,6 +88,7 @@ enum droid_lkm_type_id {
 struct seq_file;
 
 void droid_lkm_layout_init(void);
+void droid_lkm_layout_exit(void);
 void droid_lkm_layout_report(void);
 bool droid_lkm_layout_trusted(void);
 void droid_lkm_layout_show(struct seq_file *m);
@@ -100,6 +101,7 @@ bool droid_lkm_layout_type_ok(enum droid_lkm_type_id id);
 // running kernel offset or 0 when refused
 // callers check droid_lkm_layout_ok() first
 u32 droid_lkm_layout_off(enum droid_lkm_field_id id);
+u32 droid_lkm_layout_build_off(enum droid_lkm_field_id id);
 bool droid_lkm_layout_ok(enum droid_lkm_field_id id);
 
 // NULL when the field is refused

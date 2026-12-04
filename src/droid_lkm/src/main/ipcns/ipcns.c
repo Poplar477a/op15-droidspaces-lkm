@@ -67,6 +67,15 @@ static const struct proc_ns_operations *droid_lkm_ipcns_neutral_ops;
 
 static struct nsproxy *droid_lkm_init_nsproxy;
 
+/* the module's own namespaces keep the build layout, only a kernel-allocated one follows the running kernel */
+u32 droid_lkm_ipcns_off(enum droid_lkm_field_id id)
+{
+	if (droid_lkm_ipcns_kernel_owned)
+		return droid_lkm_layout_off(id);
+
+	return droid_lkm_layout_build_off(id);
+}
+
 static __nocfi noinline void ds_free_ipc_ns(struct ipc_namespace *ns);
 
 static struct ipc_namespace *to_ipc_ns(struct ns_common *ns)

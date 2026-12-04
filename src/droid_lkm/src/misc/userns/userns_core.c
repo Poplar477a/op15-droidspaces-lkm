@@ -74,24 +74,13 @@ static u32 droid_lkm_userns_next_base(void)
 	       (idx % DROID_LKM_UID_SLOTS) * DROID_LKM_UID_BASE_STEP;
 }
 
+/* reached from inode_permission() inside an RCU read-side section, so it must not lock */
 bool droid_lkm_userns_is_ours(const struct user_namespace *uns)
 {
-	struct droid_lkm_userns *u;
-	bool found = false;
-
 	if (!uns)
 		return false;
 
-	mutex_lock(&droid_lkm_userns_lock);
-	list_for_each_entry(u, &droid_lkm_userns_list, link) {
-		if (&u->uns == uns) {
-			found = true;
-			break;
-		}
-	}
-	mutex_unlock(&droid_lkm_userns_lock);
-
-	return found;
+	return uns->ns.ops == droid_lkm_userns_ops();
 }
 
 struct droid_lkm_userns *droid_lkm_userns_of(struct task_struct *task)
