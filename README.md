@@ -7,7 +7,7 @@
 > **本仓库是 [ai-luo2006/droidspaces-6.12-pmb110](https://github.com/ai-luo2006/droidspaces-6.12-pmb110) 的分支/衍生。**
 > 该基座又基于 [Dere3046/_patchHarmony](https://github.com/Dere3046/_patchHarmony) 的 GKI 6.x LKM。
 > 命名空间/IPC 的核心实现、KallRecon / Type_info / KernCall / HooKern 依赖、加载器框架都来自上述项目；
-> 本分支的改动集中在：OP15 机型适配、KMI-only 校验、OPlus ddl kprobe 守卫、pid_max 两段 clamp、精简 WebUI。
+> 本分支的改动集中在：OP15 机型适配、KMI-only 校验、OPlus ddl kprobe 守卫、pid_max 两段 clamp、WebUI 重做（构成主义版式 + 警示配色）。
 
 ## 状态
 
@@ -37,7 +37,7 @@
 
 1. 装包：KernelSU / APatch 里安装 `phDroid-OP15-*.zip`（或 `ksud module install`），重启。
 2. 默认 **auto**：开机自动加载 6 个模块，带 bootloop 守卫。
-3. 打开模块 WebUI：只剩模块加载菜单（勾选模块、加载、全部卸载、日志）。
+3. 打开模块 WebUI：模块加载菜单（每行单独加载 / 卸载、勾选批量加载、全部卸载二次确认、日志、深浅色主题切换）。
 4. 验证：
 
 ```sh
